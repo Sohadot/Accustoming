@@ -1,0 +1,14 @@
+// Writes the still drawings used when JavaScript is off, and the mark. Usage: node tools/stills.mjs
+import { writeFileSync } from 'node:fs';
+import { meetings, layers, inner } from '../site/assets/seam.js';
+import { WORD, WIDTH, SPLIT } from '../site/assets/word.js';
+const R = '#f2a99b', D = '#0b3a42', C = '#fff3b8', out = new URL('../site/assets/', import.meta.url);
+const H = meetings();
+const wrap = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><style>path{fill:none;stroke-width:1.5}.a{stroke:${D}}.b{stroke:${R}}.body{stroke:none}.a .body{fill:${R}}.b .body{fill:${D}}</style><path style="fill:${C}" d="M0 0H${w}V${h}H0Z"/>${body}</svg>\n`;
+const pair = (l) => { const g = inner(l); return `<g class="a">${g.a}</g><g class="b">${g.b}</g>`; };
+for (const [n, at] of [[4, 0.34], [9, 0.66], [20, 0.34], [23, 0.66], [31, 0.34], [60, 0.66], [40, 0.5]])
+  writeFileSync(new URL(`still-${n}.svg`, out), wrap(1600, 1000, pair(layers(H, n, { at: at * 1600, width: 1600 }))));
+const s = 1460 / WIDTH, l = layers(H, 1, { at: 70 + SPLIT * s, width: 1600 });
+const word = (fill, clip = '') => `<path style="fill:${fill}"${clip} d="${WORD}" transform="translate(70 440) scale(${s.toFixed(4)})"/>`;
+writeFileSync(new URL('still-word.svg', out), wrap(1600, 1000, `${pair(l)}${word(D)}<clipPath id="k"><path d="${l.bodyB}"/></clipPath><g clip-path="url(#k)">${word(R)}</g>`));
+writeFileSync(new URL('mark.svg', out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="${C}" d="M0 0h32v32H0z"/><path fill="${R}" d="M0 0h14c0 5-6 6-6 11s7 6 7 11-4 5-4 10H0z"/><path fill="${D}" d="M32 0H18l-4 10 7 11-5 11h16z"/></svg>\n`);

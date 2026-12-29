@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://accustoming.com/sitemap.xml
