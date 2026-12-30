@@ -1,0 +1,37 @@
+/* The reading pages. The text stands in the space between the two edges. */
+body{background:var(--open)}
+.top{padding:10px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.top a{display:inline-flex;align-items:center;min-height:44px}
+.home{font-weight:650;font-size:1.15em;text-decoration:none;flex-basis:100%}
+.home:hover{text-decoration:underline}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+[aria-current]{font-weight:650;text-decoration-thickness:3px}
+@media(max-width:480px){.top nav{display:grid;grid-template-columns:auto auto;gap:0 40px}}
+.edges{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:26svh;min-height:150px}
+.edges img{display:block;width:100%;height:100%;min-height:0;object-fit:fill}
+article{padding:40px max(20px,env(safe-area-inset-right)) 72px max(20px,env(safe-area-inset-left));max-width:44rem;margin:0 auto;overflow-wrap:break-word}
+h1{font-size:clamp(38px,4.4vw,64px);line-height:1.03;font-weight:650;letter-spacing:-.02em;text-wrap:balance;font-variation-settings:"FLAR" 30,"VOLM" 30}
+.lead{font-size:1.2em;line-height:1.4;margin-top:.8em}
+article h2{font-size:clamp(26px,2.2vw,34px);line-height:1.15;margin:2em 0 .6em}
+article h3{font-size:1.15em;line-height:1.3;font-weight:650;margin:1.7em 0 .4em}
+article :is(h2,h3){scroll-margin-top:24px}
+article :is(ul,ol){margin:.9em 0;padding-left:1.3em}
+article li+li{margin-top:.4em}
+.contents{margin-top:36px}
+.contents p{font-weight:650}
+.contents ol{list-style:none;padding:0;margin:.3em 0 0}
+.contents li+li{margin:0}
+.contents a{display:flex;align-items:center;min-height:44px;line-height:1.3}
+.table{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.88em;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.7em 1.2em .7em 0;border-bottom:1px solid var(--curve);overflow-wrap:normal}
+thead th{border-bottom:2px solid var(--facet)}
+th{font-weight:650}
+.record{margin-top:3em;padding-top:1.2em;border-top:2px solid var(--facet)}
+@media(min-width:1100px){
+.edges{position:fixed;inset:0;z-index:-1;height:auto;display:flex;justify-content:space-between}
+.edges img{width:calc((100vw - 48rem)/2);max-width:30vw}
+.top{max-width:44rem;margin:0 auto;padding-top:22px}
+article{padding-top:9svh;padding-bottom:120px}
+}
+@media print{.edges,.top,.end,.skip{display:none}article{max-width:none;padding:0}}

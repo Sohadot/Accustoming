@@ -17,7 +17,8 @@ The visitor is part of it. The page counts browsing sessions, up to sixty, in th
   - `assets/captions.js` words the outcome of each way of meeting.
   - `assets/visits.js` counts the visitor's meetings and words the message about them.
   - `assets/exhibition.js` puts the drawings on the page and runs the visitor's controls.
-- `tools/` makes the generated files: `stills.mjs` the drawings shown without JavaScript and the mark, `wordmark.py` the outlines of the wordmark.
+  - `framework/`, `manifesto/`, `ontology/` and `methodology/` are the reading pages, styled by `assets/reading.css`. They need no JavaScript. The text stands between the two edges, each page at a later meeting than the one before.
+- `tools/` makes the generated files: `stills.mjs` the drawings shown without JavaScript, the edges beside the reading pages and the mark, `wordmark.py` the outlines of the wordmark. `ready.mjs` stops publishing while a reading page is unfinished.
 - `tests/` checks that what the page says about its drawings is true of them.
 
 ## Look at it
@@ -38,6 +39,13 @@ node --test tests/*.test.mjs
 Violet and yellow are opposites, so the two bodies share no hue. Each is drawn on with the other's colour, and where the lines gather the two read as a shared grey. The colours are defined once, in `exhibition.css`; run `node tools/stills.mjs` after changing them.
 
 The wordmark crosses the seam between *Accustom* and *ing*. *Accustom* is solid; each letter of *ing* is lighter and more flared than the one before. The typeface is [Commissioner](https://github.com/kosbarts/Commissioner), subset and self-hosted under the SIL Open Font License.
+
+## Finishing a reading page
+
+1. Put the text in the `article` and remove `data-placeholder`. A long page can open with `<nav class="contents">` holding a `<p>` and an `<ol>` of links. Wrap each table in `<div class="table" role="region" aria-label="…" tabindex="0">`.
+2. Replace the `record` line with the link to the published manuscript.
+3. Rewrite the description, add the `og:` tags and remove the `robots` line.
+4. Add the address to `sitemap.xml`, then run `node tools/ready.mjs`.
 
 ## Publishing
 
