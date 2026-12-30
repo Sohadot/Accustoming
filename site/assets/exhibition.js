@@ -1,4 +1,5 @@
-import { L, LAST, ABSENCE, meetings, curve, facets, depth, spaceLeft } from './seam.js';
+import { L, LAST, ABSENCE, meetings, curve, facets, depth } from './seam.js';
+import { caption } from './captions.js';
 import { count, message } from './visits.js';
 import { WORD, WIDTH, SPLIT } from './word.js';
 
@@ -154,13 +155,6 @@ for (const canvas of document.querySelectorAll('canvas[data-to]')) {
 }
 
 // The other ways it can go.
-const WORDS = {
-  both: 'Both yield, unequally, and each keeps its own kind of edge. The space between them narrows and stays open.',
-  one: 'Only the curve yields. It keeps adjusting to an edge that never answers. That is adjustment, not accustoming to one another.',
-  neither: 'They meet, and nothing passes between them. Forty meetings leave forty copies of the same line. Contact alone is not enough.',
-  same: 'Both yield everything. The fit is nearly perfect because the curve and the facets are nearly flat, and there is hardly an other left to be accustomed to.',
-  forgets: 'Each meeting changes them a little and then is lost. Nothing is kept, so every meeting starts over.',
-};
 const form = document.querySelector('#ways'), range = document.querySelector('#count');
 const out = document.querySelector('#reading'), meet = document.querySelector('#again');
 const MAX = +range.max, lab = player(document.querySelector('#lab'), { n: MAX, apart: 0, seam: 0.5 });
@@ -169,7 +163,7 @@ function read() {
   const H = history(way()), n = +range.value;
   range.setAttribute('aria-valuetext', `Meeting ${n} of ${MAX}`);
   document.querySelector('#number').textContent = `Meeting ${n} of ${MAX}`;
-  out.textContent = `${WORDS[way()]} Space left between them: ${spaceLeft(H[n - 1].gap, H[0].gap)} of the first meeting.`;
+  out.textContent = caption(way(), H[n - 1].gap, H[0].gap);
   meet.disabled = n >= MAX;
 }
 const view = () => ({ way: way(), rings: way() !== 'forgets' });

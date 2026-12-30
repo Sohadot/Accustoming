@@ -14,6 +14,7 @@ The visitor is part of it. The page counts browsing sessions, up to sixty, in th
 
 - `site/` is the complete site: HTML, CSS and JavaScript with no build step, no dependencies and no external requests.
   - `assets/seam.js` is the rule behind every drawing. It is fixed and seeded, so a given meeting always looks the same. It draws an idea and does not model any AI system.
+  - `assets/captions.js` words the outcome of each way of meeting.
   - `assets/visits.js` counts the visitor's meetings and words the message about them.
   - `assets/exhibition.js` puts the drawings on the page and runs the visitor's controls.
 - `tools/` makes the generated files: `stills.mjs` the drawings shown without JavaScript and the mark, `wordmark.py` the outlines of the wordmark.

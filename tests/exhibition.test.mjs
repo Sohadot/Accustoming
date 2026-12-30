@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { meetings, ABSENCE, LAST, spaceLeft } from '../site/assets/seam.js';
+import { caption } from '../site/assets/captions.js';
 import { count, message } from '../site/assets/visits.js';
 const site = new URL('../site/', import.meta.url);
 const html = readFileSync(new URL('index.html', site), 'utf8');
@@ -38,6 +39,16 @@ test('when both yield everything, almost no space is left and the page does not 
   assert.equal(spaceLeft(h[39].gap, h[0].gap), 'less than 1%');
   assert.equal(spaceLeft(50, 100), '50%');
   assert.equal(spaceLeft(100, 100), '100%');
+});
+test('the caption for yielding everything holds at the first meeting and at the last', () => {
+  const h = meetings(40, 'same'), first = caption('same', h[0].gap, h[0].gap), last = caption('same', h[39].gap, h[0].gap);
+  assert.match(first, /Space left between them: 100% of the first meeting\.$/);
+  assert.match(last, /Space left between them: less than 1% of the first meeting\.$/);
+  for (const c of [first, last]) {
+    assert.doesNotMatch(c, /fit is (nearly )?perfect/);
+    assert.match(c, /progressively shrinks/);
+  }
+  for (let i = 1; i < 40; i++) assert.ok(h[i].gap < h[i - 1].gap, `meeting ${i + 1}`);
 });
 test('the visit count adds sessions, not reloads, and stops at sixty', () => {
   assert.equal(count(0, false), 1);
