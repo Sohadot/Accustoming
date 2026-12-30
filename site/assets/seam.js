@@ -110,3 +110,8 @@ export const inner = (l) => ({
   a: `<path class="body" d="${l.bodyA}"/>${l.ringsA.map(ring).join('')}`,
   b: `<path class="body" d="${l.bodyB}"/>${l.ringsB.map(ring).join('')}`,
 });
+// The space left, as a share of the first meeting. Never says zero while some is left.
+export const spaceLeft = (gap, first) => {
+  const share = (100 * gap) / first;
+  return share > 0 && share < 1 ? 'less than 1%' : `${Math.round(share)}%`;
+};

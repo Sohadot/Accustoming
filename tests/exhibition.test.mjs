@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { meetings, ABSENCE, LAST } from '../site/assets/seam.js';
+import { meetings, ABSENCE, LAST, spaceLeft } from '../site/assets/seam.js';
+import { count, message } from '../site/assets/visits.js';
 const site = new URL('../site/', import.meta.url);
 const html = readFileSync(new URL('index.html', site), 'utf8');
 const moved = (p, q) => p.reduce((s, v, i) => s + Math.abs(v - q[i]), 0) / p.length;
@@ -31,7 +32,27 @@ test('when neither yields, nothing changes', () => {
   const h = meetings(40, 'neither');
   assert.ok(moved(h[39].a, h[0].a) + moved(h[39].b, h[0].b) < 1e-9);
 });
-test('when both yield everything, no difference is left', () => assert.ok(meetings(40, 'same')[39].gap < 1));
+test('when both yield everything, almost no space is left and the page does not call it zero', () => {
+  const h = meetings(40, 'same');
+  assert.ok(h[39].gap > 0 && h[39].gap < h[0].gap / 100);
+  assert.equal(spaceLeft(h[39].gap, h[0].gap), 'less than 1%');
+  assert.equal(spaceLeft(50, 100), '50%');
+  assert.equal(spaceLeft(100, 100), '100%');
+});
+test('the visit count adds sessions, not reloads, and stops at sixty', () => {
+  assert.equal(count(0, false), 1);
+  assert.equal(count(1, false), 2);
+  assert.equal(count(5, true), 5);
+  assert.equal(count(0, true), 1);
+  assert.equal(count(60, false), 60);
+  assert.match(message(60), /at least 60/);
+  assert.match(message(1, { kept: false }), /not letting/);
+});
+test('the early question leads to the section on dating', () => {
+  assert.ok(html.indexOf('href="#dating"') < html.indexOf('Accustom names the action.'));
+  assert.ok(html.indexOf('href="#dating"') > html.indexOf('Keep Accustoming Themselves'));
+  assert.ok(html.includes('id="dating"') && html.includes('No such service operates here.'));
+});
 test('when nothing is kept, they get no closer after the first change', () => {
   const h = meetings(40, 'forgets');
   for (let i = 2; i < 40; i++) assert.ok(h[i].gap >= h[1].gap, `meeting ${i + 1}`);

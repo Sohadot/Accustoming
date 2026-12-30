@@ -1,8 +1,9 @@
-import { L, LAST, ABSENCE, meetings, curve, facets, depth } from './seam.js';
+import { L, LAST, ABSENCE, meetings, curve, facets, depth, spaceLeft } from './seam.js';
+import { count, message } from './visits.js';
 import { WORD, WIDTH, SPLIT } from './word.js';
 
 const css = getComputedStyle(document.documentElement);
-const [ROSE, DEEP, LIGHT] = ['--rose', '--deep', '--light'].map((n) => css.getPropertyValue(n).trim());
+const [CURVE, FACET, OPEN] = ['--curve', '--facet', '--open'].map((n) => css.getPropertyValue(n).trim());
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 900px)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -48,11 +49,11 @@ function draw(canvas, { way = 'both', n = 1, apart = 0, seam = 0.5, word = false
   const edgeA = curve(mix(s.a, q.a, f)), edgeB = facets(mix(s.b, q.b, f));
   const bodyA = place(new Path2D(`${edgeA}H-9000V-90Z`), xa), bodyB = place(new Path2D(`${edgeB}H9000V-90Z`), xb);
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  c.fillStyle = LIGHT;
+  c.fillStyle = OPEN;
   c.fillRect(0, 0, w, h);
-  c.fillStyle = ROSE;
+  c.fillStyle = CURVE;
   c.fill(bodyA);
-  c.fillStyle = DEEP;
+  c.fillStyle = FACET;
   c.fill(bodyB);
   if (rings) {
     c.lineWidth = clamp(zx * 1.5, 0.9, 1.9);
@@ -61,9 +62,9 @@ function draw(canvas, { way = 'both', n = 1, apart = 0, seam = 0.5, word = false
       if (age <= 0) continue;
       const near = Math.min(1, age), x = depth(age) * zx, fade = near * Math.max(0.13, 0.9 * 0.95 ** age);
       c.globalAlpha = fade;
-      c.strokeStyle = DEEP;
+      c.strokeStyle = FACET;
       c.stroke(place(H[j - 1].pa, xa - x));
-      c.strokeStyle = ROSE;
+      c.strokeStyle = CURVE;
       c.stroke(place(H[j - 1].pb, xb + x));
     }
     c.globalAlpha = 1;
@@ -71,11 +72,11 @@ function draw(canvas, { way = 'both', n = 1, apart = 0, seam = 0.5, word = false
   if (word) {
     const p = new Path2D();
     p.addPath(new Path2D(WORD), new DOMMatrix([size, 0, 0, size, margin, h * (wide.matches ? 0.44 : 0.6)]));
-    c.fillStyle = DEEP;
+    c.fillStyle = FACET;
     c.fill(p);
     c.save();
     c.clip(bodyB);
-    c.fillStyle = ROSE;
+    c.fillStyle = CURVE;
     c.fill(p);
     c.restore();
   }
@@ -120,20 +121,14 @@ const store = {
   sameVisit() { try { const seen = sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, '1'); return !!seen; } catch { return false; } },
 };
 const again = store.sameVisit();
-let visits = Math.max(1, Math.min(LAST, store.read() + (again && store.read() ? 0 : 1)));
+let visits = count(store.read(), again);
 const kept = store.write(visits);
 
 const hero = player(document.querySelector('#meet'), { n: visits, apart: 0, word: true });
 if (!still.matches) { hero.set({ apart: 190 }); hero.to({ apart: 0 }, 2600); }
 const memory = document.querySelector('#memory'), forget = document.querySelector('#forget');
 function tell(forgotten) {
-  memory.textContent = forgotten
-    ? 'Forgotten. If you come back, it will be a first meeting again.'
-    : !kept
-      ? 'Your browser keeps nothing for this page, so every visit will be a first meeting.'
-      : visits === 1
-        ? 'This is your first meeting with this page. Come back, and the first screen will have kept a line from it.'
-        : `This is your meeting number ${visits} with this page. The first screen has kept ${visits === 2 ? 'a line from the first' : `lines from the ${visits - 1} before it`}.`;
+  memory.textContent = message(visits, { forgotten, kept });
   forget.hidden = forgotten || !kept;
 }
 tell(false);
@@ -163,7 +158,7 @@ const WORDS = {
   both: 'Both yield, unequally, and each keeps its own kind of edge. The space between them narrows and stays open.',
   one: 'Only the curve yields. It keeps adjusting to an edge that never answers. That is adjustment, not accustoming to one another.',
   neither: 'They meet, and nothing passes between them. Forty meetings leave forty copies of the same line. Contact alone is not enough.',
-  same: 'Both yield everything. The fit is perfect because there is no longer a curve or a facet, and so no other to be accustomed to.',
+  same: 'Both yield everything. The fit is nearly perfect because the curve and the facets are nearly flat, and there is hardly an other left to be accustomed to.',
   forgets: 'Each meeting changes them a little and then is lost. Nothing is kept, so every meeting starts over.',
 };
 const form = document.querySelector('#ways'), range = document.querySelector('#count');
@@ -172,10 +167,9 @@ const MAX = +range.max, lab = player(document.querySelector('#lab'), { n: MAX, a
 const way = () => form.elements.way.value;
 function read() {
   const H = history(way()), n = +range.value;
-  const left = Math.round((100 * H[n - 1].gap) / H[0].gap);
   range.setAttribute('aria-valuetext', `Meeting ${n} of ${MAX}`);
   document.querySelector('#number').textContent = `Meeting ${n} of ${MAX}`;
-  out.textContent = `${WORDS[way()]} Space left between them: ${left}% of the first meeting.`;
+  out.textContent = `${WORDS[way()]} Space left between them: ${spaceLeft(H[n - 1].gap, H[0].gap)} of the first meeting.`;
   meet.disabled = n >= MAX;
 }
 const view = () => ({ way: way(), rings: way() !== 'forgets' });

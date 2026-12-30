@@ -1,8 +1,9 @@
 // Writes the still drawings used when JavaScript is off, and the mark. Usage: node tools/stills.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { meetings, layers, inner } from '../site/assets/seam.js';
 import { WORD, WIDTH, SPLIT } from '../site/assets/word.js';
-const R = '#f2a99b', D = '#0b3a42', C = '#fff3b8', out = new URL('../site/assets/', import.meta.url);
+const out = new URL('../site/assets/', import.meta.url), css = readFileSync(new URL('exhibition.css', out), 'utf8');
+const [R, D, C] = ['curve', 'facet', 'open'].map((n) => css.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1]);
 const H = meetings();
 const wrap = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><style>path{fill:none;stroke-width:1.5}.a{stroke:${D}}.b{stroke:${R}}.body{stroke:none}.a .body{fill:${R}}.b .body{fill:${D}}</style><path style="fill:${C}" d="M0 0H${w}V${h}H0Z"/>${body}</svg>\n`;
 const pair = (l) => { const g = inner(l); return `<g class="a">${g.a}</g><g class="b">${g.b}</g>`; };
