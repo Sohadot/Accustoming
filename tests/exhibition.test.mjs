@@ -76,7 +76,7 @@ test('every local file exists and nothing loads from elsewhere', () => {
   for (const [, u] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     if (u === 'https://accustoming.com/') continue;
     assert.ok(!/^(https?:)?\/\//.test(u), u);
-    assert.ok(existsSync(new URL(u, site)), u);
+    assert.ok(existsSync(new URL(u.replace(/^\//, ''), site)), u);
   }
   assert.ok(!/url\(\s*["']?(https?:)?\/\//.test(readFileSync(new URL('assets/exhibition.css', site), 'utf8')));
 });

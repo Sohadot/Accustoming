@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://accustoming.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://accustoming.com/</loc></url>
+<url><loc>https://accustoming.com/framework/</loc></url>
+<url><loc>https://accustoming.com/manifesto/</loc></url>
+<url><loc>https://accustoming.com/ontology/</loc></url>
+<url><loc>https://accustoming.com/methodology/</loc></url>
+</urlset>
