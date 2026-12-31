@@ -40,7 +40,9 @@ for (const p of PAGES) test(`${p} is finished, and its links and tables work`, (
 test('every page links to the published paper, and to no other record', () => {
   for (const f of ['index.html', ...PAGES.map((p) => `${p}/index.html`)]) {
     const html = read(f);
-    assert.equal(html.split(`href="${PAPER}">Read the research</a>`).length, 2, f);
+    const button = `<a class="button" href="${PAPER}">Read the research / DOI</a>`;
+    assert.equal(html.split(button).length, 3, `${f}: a button near the top and one at the end`);
+    assert.ok(html.indexOf(button) < html.indexOf(f === 'index.html' ? '</section>' : '<nav class="contents"'), `${f}: the first button is near the top`);
     for (const [id] of html.matchAll(/10\.5281\/[\w.]+/g)) assert.ok(PAPER.endsWith(id), `${f}: ${id}`);
     assert.ok(!html.includes('zenodo.org'), f);
   }
