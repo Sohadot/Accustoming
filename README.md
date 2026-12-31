@@ -42,7 +42,9 @@ The wordmark crosses the seam between *Accustom* and *ing*. *Accustom* is solid;
 
 ## The reading pages
 
-Each page carries the complete text of version 1.0. Do not reword a page on its own: change the text first, then the page. Wrap each table in `<div class="table" role="region" aria-label="…" tabindex="0">`. `node tools/ready.mjs` checks that no page is unfinished, hidden from search engines or missing from `sitemap.xml`.
+Each page carries the complete text of version 1.0. Do not reword a page on its own: change the text first, then the page. Wrap each table in `<div class="table" role="region" aria-label="…" tabindex="0">`. `node tools/ready.mjs` checks that no page is unfinished, hidden from search engines or missing from `sitemap.xml`, and that each links to the published paper.
+
+The paper is a separate work: Sohadot, *Accustoming: The Relational Becoming of Distinct Intelligences*, version 1.0, 2026, [10.5281/zenodo.25842222](https://doi.org/10.5281/zenodo.25842222). The link names that version. If a new version is published, change it in the pages, `tools/ready.mjs` and the test.
 
 ## Publishing
 

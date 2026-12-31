@@ -28,8 +28,9 @@ p+.asks{margin-top:.3em}
 .lab :is(input,button){scroll-margin-top:42svh}
 #dating{scroll-margin-top:32px}
 .texts{background:var(--open);padding:56px max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
+.texts nav+p{margin-top:28px;max-width:38em}
 .texts ul{list-style:none;margin:20px 0 0;padding:0;display:grid}
-.texts a{display:flex;align-items:center;min-height:56px;font-size:clamp(23px,2.1vw,32px);font-weight:600}
+.texts li a{display:flex;align-items:center;min-height:56px;font-size:clamp(23px,2.1vw,32px);font-weight:600}
 fieldset{border:0;margin:24px 0 0;padding:0}
 legend{padding:0;margin-bottom:6px;font-weight:650}
 fieldset label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}

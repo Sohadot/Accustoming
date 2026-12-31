@@ -75,6 +75,7 @@ test('the identity line and the founding contrast are exact', () => {
 test('every local file exists and nothing loads from elsewhere', () => {
   for (const [, u] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     if (u === 'https://accustoming.com/') continue;
+    if (html.includes(`<a class="ask" href="${u}">Read the research</a>`)) { assert.equal(u, 'https://doi.org/10.5281/zenodo.25842222'); continue; } // a link, not a load
     assert.ok(!/^(https?:)?\/\//.test(u), u);
     assert.ok(existsSync(new URL(u.replace(/^\//, ''), site)), u);
   }

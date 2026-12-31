@@ -8,6 +8,7 @@ for (const page of ['framework', 'manifesto', 'ontology', 'methodology']) {
   check(!/data-placeholder|being prepared|will appear here/.test(html), 'still has placeholder text');
   check(!html.includes('noindex'), 'still asks search engines to stay away');
   check(html.includes(`<meta property="og:url" content="${url}">`), 'has no og:url');
+  check(html.includes('href="https://doi.org/10.5281/zenodo.25842222"'), 'has no link to the published paper');
   check(map.includes(`<loc>${url}</loc>`), 'is not in sitemap.xml');
 }
 if (left.length) { console.error(left.join('\n')); process.exit(1); }
