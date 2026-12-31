@@ -39,10 +39,14 @@ input[type=radio]{width:20px;height:20px;margin:0;flex:none}
 input[type=range]{display:block;width:100%;height:44px;margin:0}
 .count{display:block;margin-top:18px;font-weight:650}
 #reading{margin-top:18px;min-height:9.4em}
-button{font:inherit;font-weight:600;min-height:44px;padding:8px 20px;border:2px solid currentColor;border-radius:0 22px 22px 0;background:none;color:inherit;cursor:pointer}
+button,.button{font:inherit;font-weight:600;min-height:44px;padding:8px 20px;border:2px solid currentColor;border-radius:0 22px 22px 0;background:none;color:inherit;cursor:pointer}
 button:hover:not(:disabled){background:var(--facet);color:var(--open)}
 .deep button:hover{background:var(--open);color:var(--facet)}
 button:disabled{opacity:.5;cursor:default}
+.button{display:inline-block;text-decoration:none;background:var(--facet);color:var(--open);border-color:var(--facet)}
+.button:hover,.deep .button{background:var(--open);color:var(--facet)}
+.deep .button{border-color:var(--open)}
+.deep .button:hover{background:var(--facet);color:var(--open)}
 .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .end{display:grid;gap:40px;padding:56px max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
 .end>div{max-width:600px}
