@@ -26,3 +26,20 @@ test('an unfinished page is hidden from search and from the sitemap', () => {
     if (html.includes('data-placeholder')) assert.ok(html.includes('content="noindex"') && !map.includes(`/${p}/`), p);
   }
 });
+for (const p of PAGES) test(`${p} is finished, and its links and tables work`, () => {
+  const html = read(`${p}/index.html`), all = (re) => [...html.matchAll(re)].map((m) => m[1]);
+  assert.ok(!html.includes('data-placeholder') && map.includes(`<loc>https://accustoming.com/${p}/</loc>`));
+  const ids = all(/ id="([^"]+)"/g);
+  assert.equal(new Set(ids).size, ids.length, 'an id is used twice');
+  for (const id of all(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), `#${id}`);
+  assert.deepEqual(all(/<h2 id="([^"]+)"/g).filter((id) => !html.includes(`<li><a href="#${id}">`)), []);
+  assert.equal(all(/<(table)>/g).length, all(/<div class="table [^"]*" role="region" aria-label="[^"]+" tabindex="(0)">/g).length);
+  assert.ok(html.includes('reports no original experiments and has not undergone independent peer review'));
+});
+test('no page announces a DOI for the texts themselves, because none exists yet', () => {
+  for (const p of PAGES) assert.ok(!/zenodo|10\.5281/i.test(read(`${p}/index.html`)), p);
+});
+test('the identity line and the central contrast are kept word for word', () => {
+  for (const p of PAGES) assert.ok(read(`${p}/index.html`).includes('Where Intelligences Keep Accustoming Themselves to One Another.'), p);
+  for (const p of ['framework', 'manifesto']) assert.match(read(`${p}/index.html`), /Accustom names the action\. Accustoming captures the becoming\./);
+});

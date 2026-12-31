@@ -17,16 +17,24 @@ article h3{font-size:1.15em;line-height:1.3;font-weight:650;margin:1.7em 0 .4em}
 article :is(h2,h3){scroll-margin-top:24px}
 article :is(ul,ol){margin:.9em 0;padding-left:1.3em}
 article li+li{margin-top:.4em}
+.subtitle{font-size:1.35em;line-height:1.3;font-weight:600;margin-top:.7em;text-wrap:balance}
+.edition{font-size:.88em}
+article h2+*,article h3+*{margin-top:0}
+.path{padding:1em 0 1em 1.2em;border-left:4px solid var(--curve);font-weight:600}
+.ref{font-size:.92em;line-height:1.45}
+.ref:target{background:var(--curve);box-shadow:0 0 0 8px var(--curve)}
 .contents{margin-top:36px}
 .contents p{font-weight:650}
 .contents ol{list-style:none;padding:0;margin:.3em 0 0}
 .contents li+li{margin:0}
 .contents a{display:flex;align-items:center;min-height:44px;line-height:1.3}
-.table{overflow-x:auto;margin:1.4em 0}
+/* The shade at a table's edge shows only while more of it lies that way. */
+.table{overflow-x:auto;margin:1.4em 0;background:linear-gradient(90deg,var(--open) 40%,#f7f4f100) 0 0/56px 100% no-repeat local,linear-gradient(270deg,var(--open) 40%,#f7f4f100) 100% 0/56px 100% no-repeat local,linear-gradient(90deg,var(--curve),#c4bdd000) 0 0/20px 100% no-repeat scroll,linear-gradient(270deg,var(--curve),#c4bdd000) 100% 0/20px 100% no-repeat scroll}
 table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.88em;line-height:1.45}
 th,td{text-align:left;vertical-align:top;padding:.7em 1.2em .7em 0;border-bottom:1px solid var(--curve);overflow-wrap:normal}
 thead th{border-bottom:2px solid var(--facet)}
 th{font-weight:650}
+.c4 table{min-width:40rem}
 .record{margin-top:3em;padding-top:1.2em;border-top:2px solid var(--facet)}
 @media(min-width:1100px){
 .edges{position:fixed;inset:0;z-index:-1;height:auto;display:flex;justify-content:space-between}

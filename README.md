@@ -40,12 +40,9 @@ Violet and yellow are opposites, so the two bodies share no hue. Each is drawn o
 
 The wordmark crosses the seam between *Accustom* and *ing*. *Accustom* is solid; each letter of *ing* is lighter and more flared than the one before. The typeface is [Commissioner](https://github.com/kosbarts/Commissioner), subset and self-hosted under the SIL Open Font License.
 
-## Finishing a reading page
+## The reading pages
 
-1. Put the text in the `article` and remove `data-placeholder`. A long page can open with `<nav class="contents">` holding a `<p>` and an `<ol>` of links. Wrap each table in `<div class="table" role="region" aria-label="…" tabindex="0">`.
-2. Replace the `record` line with the link to the published manuscript.
-3. Rewrite the description, add the `og:` tags and remove the `robots` line.
-4. Add the address to `sitemap.xml`, then run `node tools/ready.mjs`.
+Each page carries the complete text of version 1.0. Do not reword a page on its own: change the text first, then the page. Wrap each table in `<div class="table" role="region" aria-label="…" tabindex="0">`. `node tools/ready.mjs` checks that no page is unfinished, hidden from search engines or missing from `sitemap.xml`.
 
 ## Publishing
 
